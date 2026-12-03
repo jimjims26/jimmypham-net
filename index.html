@@ -1,0 +1,1183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Jimmy Pham — Photography &amp; Motion</title>
+<meta name="description" content="Jimmy Pham — photographer. Life & Style, Portraiture, Elements, Still Life and Motion." />
+<link rel="preload" href="assets/libre-caslon-display-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin />
+<!-- Redundant delivery path for the same faces: if the bundled
+     woff2 files cannot reach a client (their packaged addresses are
+     rewritten on the way out, and that hand-off has failed on the
+     owner's own machine, dropping the type to a fallback face), the
+     browser falls through to the identical Inter and Libre Caslon
+     Display faces served by Google Fonts. Same typefaces, second
+     route — whichever route delivers first is what renders. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Libre+Caslon+Display&display=swap" />
+<style>
+  /* The site's one typeface is self-hosted (bundled woff2 in assets/),
+     so the type renders without depending on Google Fonts: Inter, a
+     clean neutral sans, set bold at 14px in all caps everywhere. (The
+     Libre Caslon Display faces are still bundled from an earlier pass
+     but no longer used.) The script at the end of the body additionally
+     registers the Inter files through the FontFace API, because the
+     packaged build rewrites stylesheet font URLs in a way that has
+     previously left the client on a fallback face. */
+  @font-face{
+    font-family:"Libre Caslon Display";
+    src:url("assets/libre-caslon-display-400.woff2") format("woff2");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:"Libre Caslon Display";
+    src:url("assets/libre-caslon-display-400-latinext.woff2") format("woff2");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  }
+  @font-face{
+    font-family:"Inter";
+    src:url("assets/inter.woff2") format("woff2");
+    font-weight:100 900;
+    font-style:normal;
+    font-display:swap;
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:"Inter";
+    src:url("assets/inter-latinext.woff2") format("woff2");
+    font-weight:100 900;
+    font-style:normal;
+    font-display:swap;
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+  }
+  /* Design tokens recovered from the original site's theme settings
+     (Format "Obsidian" theme, archived June 18, 2025):
+     background #ffffff, text #000000, links #444444 / hover #666666,
+     body type Benton Sans 14px/1.5, headings & logo Big Caslon,
+     gallery element spacing "Tight", page spacing 20px.
+     Benton Sans and Big Caslon FB are commercial faces; the stacks below
+     name them first and fall back to Inter, the face that renders. */
+  :root{
+    --bg:#ffffff; --ink:#000000; --muted:#444444; --faint:#666666;
+    --line:#e2e2e2; --panel:#f5f5f5;
+    --font-body:"Benton Sans Regular","Benton Sans","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+    /* All type on the site is now one thing: Inter, a clean sans serif,
+       bold, 14px, uppercase. The display stack points at the same sans
+       faces as the body stack so the logo and headings match
+       everything else. */
+    --font-display:"Benton Sans Regular","Benton Sans","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{height:100%}
+  body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:14px;font-weight:700;line-height:1.5;-webkit-font-smoothing:antialiased}
+  /* Site-wide: every piece of text renders in uppercase — logo, nav,
+     headings, body copy, form labels, buttons and the text visitors
+     type into the form fields. */
+  body, input, textarea, button, select, summary{text-transform:uppercase}
+  img{display:block;max-width:100%}
+  a{color:var(--muted);text-decoration:underline}
+  a:hover{color:var(--faint);text-decoration:none}
+  button,[role="button"],select,summary,input,textarea{font:inherit}
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.25rem}
+
+  /* ---------- header (original: hamburger left, centered text logo) ---------- */
+  header{position:relative;flex:0 0 auto;z-index:100;background:var(--bg)}
+  .header-in{position:relative;padding:20px;display:flex;align-items:center;justify-content:center;min-height:62px}
+  .logo{margin:0;font-family:var(--font-display);font-weight:700;font-size:14px;line-height:1.2;text-align:center;text-transform:uppercase}
+  .logo a{color:var(--ink);text-decoration:none}
+  .logo a:hover{color:var(--ink);text-decoration:none}
+  .burger{position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;width:44px;height:44px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;z-index:110}
+  .burger span{display:block;width:22px;height:2px;background:var(--ink)}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ---------- menu overlay (original theme.js behavior) ---------- */
+  .menu-overlay{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:hidden}
+  .menu-overlay.open{display:block}
+  .menu-overlay ul{list-style:none;margin:0;padding:66px 20px 20px;text-align:center}
+  .menu-overlay li{margin:0}
+  .menu-overlay a, .menu-overlay .cat-btn{
+    display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;
+    font-family:var(--font-body);font-weight:700;font-size:14px;line-height:1.6;color:var(--ink);
+    text-transform:uppercase;text-decoration:none;background:none;border:0;cursor:pointer
+  }
+  .menu-overlay a:hover, .menu-overlay .cat-btn:hover{color:var(--faint);text-decoration:none}
+  .menu-overlay .sub-list{display:none;padding:2px 0 8px}
+  .menu-overlay .sub-list.open{display:block}
+  .menu-overlay .sub-list a{font-size:14px;min-height:36px;padding:4px 12px;text-transform:uppercase}
+
+  main{width:100%;margin:0 auto;padding:20px;flex:1 1 auto;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  .view{display:none}
+  .view.on{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+
+  /* ---------- home ---------- */
+  /* The homepage is a gallery page: the five HOME images in one
+     left-to-right row at uniform height, each shown in full at its
+     natural aspect — no cropping. The row scrolls sideways if it
+     overflows; it never scrolls vertically. */
+  #view-home{overflow:hidden;overscroll-behavior:none}
+  .gallery-grid.natural .tile{aspect-ratio:auto}
+  .gallery-grid.natural .tile img{width:auto;max-width:none;height:100%;object-fit:contain}
+
+  /* ---------- galleries ---------- */
+  .tile{position:relative;overflow:hidden;background:var(--panel);cursor:pointer;border:0;padding:0;text-align:left}
+  .tile img{width:100%;height:100%;object-fit:cover}
+  /* Gallery pages: one single horizontal row, left to right from the left
+     edge, at a fixed image height (see .gallery-grid .tile), scrolling
+     sideways — never wraps, never stacks, no text, no fade anywhere.
+     Element spacing "Tight". */
+  .gallery-grid{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;gap:10px;overflow-x:auto;overflow-y:hidden;flex:1 1 auto;min-height:0;padding-bottom:10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  /* Locked size: every gallery and homepage image displays at a fixed
+     700px height (width follows from its aspect ratio). Enlarging the
+     window no longer grows the images — the row simply leaves white
+     space below, as on the original site. max-height only steps in on
+     screens too short to fit 700px, so a photo is never clipped. */
+  .gallery-grid .tile{flex:0 0 auto;height:700px;max-height:100%;max-width:none}
+  .r-tall{aspect-ratio:3/4}.r-wide{aspect-ratio:4/3}.r-sq{aspect-ratio:1/1}.r-cine{aspect-ratio:16/10}
+
+  .page-head{padding:24px 2px 8px}
+  .page-head h1{font-family:var(--font-display);font-size:14px;font-weight:700;margin:0 0 10px}
+  .page-head p{color:var(--muted);font-size:14px;line-height:1.5;max-width:560px;margin:0 0 22px}
+
+  /* ---------- motion ---------- */
+  /* Films in one horizontal row, left to right, scrolling sideways */
+  .films{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:28px;overflow-x:auto;overflow-y:hidden;flex:1 1 auto;min-height:0;padding-bottom:10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  /* Locked size: films display at a fixed 600px tall (1067px wide at
+     16/9) no matter how wide the window gets; max-width only steps in
+     on screens narrower than the film itself, so it always fits. */
+  .film{flex:0 0 auto;width:1067px;max-width:88vw}
+  .film .frame{position:relative;aspect-ratio:16/9;background:#000}
+  .film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  /* The old site's player behavior, mocked over each film: the film's
+     poster frame with one centered play button on top. Clicking loads
+     the film and plays it; the button then hides, and hovering the
+     playing film brings the same button back as a pause button.
+     Clicking it pauses and the play button returns. Instant show/hide,
+     no fade — same as the rest of the site. */
+  .film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .film .veil{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer}
+  .film .pbtn{display:flex;align-items:center;justify-content:center;width:86px;height:54px;background:rgba(0,0,0,.72);border-radius:8px;pointer-events:none}
+  .film .pbtn svg{display:block;fill:#ffffff}
+  .film .pbtn .ic-pause{display:none}
+  .film.playing .pbtn .ic-play{display:none}
+  .film.playing .pbtn .ic-pause{display:block}
+  .film.playing .veil{opacity:0}
+  .film.playing .frame:hover .veil, .film.playing .veil:focus-visible{opacity:1}
+
+  /* Placeholder badge — still used by the Journal covers, which are
+     intentionally left exactly as they were */
+  .ph{position:absolute;top:10px;left:10px;background:rgba(10,10,10,.78);color:#fff;font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:6px 9px;pointer-events:none}
+
+  /* ---------- journal ---------- */
+  /* Journal is parked and intentionally left as it was — its colors
+     are pinned here so the site-wide restyle cannot leak in; its type
+     follows the site-wide Inter like everything else. It keeps its
+     own scroll inside the fixed shell. */
+  #view-journal{font-family:"Inter",Helvetica,Arial,sans-serif}
+  #view-journal.on{overflow-y:auto}
+  #view-journal .page-head h1{font-family:var(--font-display);font-size:14px;letter-spacing:.34em;font-weight:700}
+  #view-journal .page-head p{color:#6f6f6f;line-height:1.65}
+  .posts{display:grid;grid-template-columns:1fr 1fr;gap:34px 14px}
+  @media (max-width:820px){ .posts{grid-template-columns:1fr} }
+  .post{text-decoration:none;display:block}
+  .post .imgwrap{overflow:hidden;background:#f6f6f4}
+  .post img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .post time{display:block;margin:14px 2px 6px;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:#9a9a9a}
+  .post h2{font-family:var(--font-display);font-weight:700;font-size:14px;margin:0 2px;line-height:1.15;color:#141414}
+  .post p{margin:8px 2px 0;color:#6f6f6f;font-size:14px;line-height:1.6;max-width:520px}
+
+  /* ---------- contact (original form tokens: 1px black borders, white
+     button with 1px black border and 2px radius, 14px labels) ---------- */
+  .contact-wrap{max-width:680px}
+  .contact-wrap .big{font-family:var(--font-display);font-size:14px;font-weight:700;line-height:1.5;margin:6px 0 30px;color:var(--ink)}
+  form.contact{display:grid;gap:16px}
+  form.contact label{display:grid;gap:7px;font-size:14px;font-weight:700;color:var(--ink)}
+  form.contact input, form.contact textarea{
+    border:1px solid #000000;background:var(--bg);color:var(--ink);padding:12px 14px;font-size:14px;width:100%
+  }
+  form.contact textarea{min-height:110px;resize:vertical}
+  form.contact input:focus, form.contact textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+  .send{justify-self:start;background:#ffffff;color:#000000;border:1px solid #000000;border-radius:2px;padding:10px 26px;min-height:44px;font-size:14px;cursor:pointer}
+  .send:hover{background:#f5f5f5}
+  /* Short viewports: tighten the Contact page so the whole form fits
+     without any downward scrolling */
+  @media (max-height:780px){
+    #view-contact .page-head{padding-top:12px}
+    .contact-wrap .big{font-size:14px;margin:2px 0 18px}
+    form.contact{gap:10px}
+    form.contact input{padding-top:9px;padding-bottom:9px}
+    form.contact textarea{min-height:72px}
+  }
+
+  /* ---------- lightbox (original zoom view: white ground, black controls,
+     no fade) ---------- */
+  .lb{position:fixed;inset:0;background:#ffffff;z-index:120;display:none;align-items:center;justify-content:center}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:86vh;object-fit:contain}
+  .lb button{position:absolute;background:none;border:0;color:var(--ink);cursor:pointer;min-width:48px;min-height:48px;font-size:30px;font-family:var(--font-body);line-height:1}
+  .lb button:hover{color:var(--faint)}
+  .lb .close{top:14px;right:14px}
+  .lb .prev{left:8px;top:50%;transform:translateY(-50%)}
+  .lb .next{right:8px;top:50%;transform:translateY(-50%)}
+
+  /* ---------- admin / CMS (Format-style dashboard) ----------
+     The admin is a working tool, not part of the public site's look:
+     it opts out of the site-wide all-caps bold treatment so labels,
+     fields and instructions stay easy to read and type in. */
+  #view-admin, #view-admin input, #view-admin textarea, #view-admin button, #view-admin select{text-transform:none}
+  #view-admin{font-weight:400;color:#141414}
+  .admin-top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between;padding:6px 2px 16px}
+  .admin-h{font-size:22px;font-weight:700;margin:0 0 6px;letter-spacing:0}
+  .admin-sub{margin:0;color:#555;font-size:14px;line-height:1.55;max-width:620px;font-weight:400}
+  .admin-top-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{background:#111;color:#fff;border:1px solid #111;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+  .btn:hover{background:#333}
+  .btn.ghost{background:#fff;color:#111;border:1px solid #bbb}
+  .btn.ghost:hover{background:#f2f2f2}
+  .btn.small{padding:7px 12px;min-height:38px;font-size:13px;border-radius:7px}
+  .btn.danger{background:#fff;color:#a33;border-color:#d8a7a7}
+  .btn.danger:hover{background:#fdf1f1}
+  .admin-shell{display:flex;flex:1 1 auto;min-height:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .admin-side{flex:0 0 218px;width:218px;border-right:1px solid var(--line);background:#fafafa;padding:14px 10px;overflow-y:auto}
+  .admin-nav{display:flex;flex-direction:column;gap:2px}
+  .admin-nav-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#999;margin:14px 10px 5px}
+  .admin-nav button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;font-size:14px;font-weight:500;color:#222;cursor:pointer;min-height:42px}
+  .admin-nav button:hover{background:#eee}
+  .admin-nav button.active{background:#111;color:#fff}
+  .admin-main{flex:1 1 auto;min-width:0;overflow-y:auto;padding:24px 26px 40px}
+  .admin-panel{display:none}
+  .admin-panel.on{display:block}
+  .admin-panel h3{font-size:18px;font-weight:700;margin:0 0 6px}
+  .admin-note{color:#666;font-size:13px;line-height:1.55;margin:0 0 16px;font-weight:400}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 26px}
+  .stat{border:1px solid var(--line);border-radius:10px;padding:16px}
+  .stat b{display:block;font-size:26px;font-weight:700;line-height:1.1}
+  .stat span{color:#666;font-size:13px}
+  .steps{margin:0 0 8px;padding-left:20px;color:#333;font-size:14px;line-height:1.7;font-weight:400}
+  .cms-row{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;background:#fff}
+  .cms-row img{width:88px;height:66px;object-fit:cover;border-radius:6px;flex:0 0 auto;background:#f0f0f0}
+  .cms-row .grow{flex:1 1 auto;min-width:0}
+  .cms-row .fname{font-size:12px;color:#888;word-break:break-all;margin-top:4px}
+  .cms-actions{display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+  .cms-input{width:100%;padding:10px 12px;border:1px solid #c9c9c9;border-radius:8px;font-size:14px;background:#fff;color:#141414;font-weight:400}
+  .cms-input:focus{outline:2px solid #111;outline-offset:1px}
+  .cms-field{display:grid;gap:6px;margin-bottom:14px;font-size:13px;font-weight:600;color:#333}
+  .cms-field .cms-input{font-weight:400}
+  .cms-add{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+  .cms-status{font-size:13px;color:#2e7d32;font-weight:600}
+  .pub-status{font-size:14px;line-height:1.6;margin-top:14px;white-space:pre-wrap;font-weight:400;color:#333}
+  .pub-status.err{color:#a33}
+  @media (max-width:760px){
+    .admin-shell{flex-direction:column}
+    .admin-side{flex:0 0 auto;width:100%;border-right:0;border-bottom:1px solid var(--line);padding:8px;overflow-x:auto;overflow-y:hidden}
+    .admin-nav{flex-direction:row;align-items:center}
+    .admin-nav-label{display:none}
+    .admin-nav button{width:auto;white-space:nowrap}
+    .admin-main{padding:18px 14px 32px}
+    .cms-row{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">
+      <span></span><span></span><span></span>
+    </button>
+    <h1 class="logo"><a href="#home" data-go="home">Jimmy Pham</a></h1>
+  </div>
+</header>
+
+<nav class="menu-overlay" id="menuOverlay" aria-label="Main">
+  <ul>
+    <li><a href="#home" data-go="home">Home</a></li>
+    <li>
+      <button class="cat-btn" id="stillsCat" aria-expanded="false" aria-controls="stillsSub">Stills</button>
+      <div class="sub-list" id="stillsSub">
+        <a href="#life-style" data-go="life-style">Life &amp; Style</a>
+        <a href="#portraiture" data-go="portraiture">Portraiture</a>
+        <a href="#elements" data-go="elements">Elements</a>
+        <a href="#still-life" data-go="still-life">Still Life</a>
+      </div>
+    </li>
+    <li><a href="#motion" data-go="motion">Motion</a></li>
+    <li><a href="#contact" data-go="contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- HOME (rendered by JS, as a gallery row) -->
+  <section class="view" id="view-home"></section>
+
+  <!-- GALLERIES (rendered by JS) -->
+  <section class="view" id="view-life-style"></section>
+  <section class="view" id="view-portraiture"></section>
+  <section class="view" id="view-elements"></section>
+  <section class="view" id="view-still-life"></section>
+
+  <!-- MOTION -->
+  <section class="view" id="view-motion">
+    <div class="films" id="films"></div>
+  </section>
+
+  <!-- JOURNAL — hidden for now -->
+  <section class="view" id="view-journal" hidden aria-hidden="true" style="display:none !important">
+    <div class="page-head">
+      <h1>Journal</h1>
+      <p>Notes and frames from trips, festivals and the water.</p>
+    </div>
+    <div class="posts">
+      <a class="post" href="#journal" data-go="journal">
+        <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-lunar.webp" alt="Red lanterns glowing at a Lunar New Year celebration" /><span class="ph">Placeholder cover</span></span>
+        <time datetime="2025-02-10">February 10, 2025</time>
+        <h2>Lunar New Year &amp; Art Tings</h2>
+      </a>
+      <a class="post" href="#journal" data-go="journal">
+        <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-japan.jpg" alt="A neon-lit Tokyo street at night with a lone pedestrian" /><span class="ph">Placeholder cover</span></span>
+        <time datetime="2025-01-22">January 22, 2025</time>
+        <h2>Japan 2025</h2>
+      </a>
+      <a class="post" href="#journal" data-go="journal">
+        <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-phil.jpg" alt="Turquoise water and an outrigger boat on a Philippine beach" /><span class="ph">Placeholder cover</span></span>
+        <time datetime="2025-01-09">January 9, 2025</time>
+        <h2>Philippino Sojourn</h2>
+      </a>
+      <a class="post" href="#journal" data-go="journal">
+        <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-surf.jpg" alt="A surfer inside the barrel of a turquoise wave" /><span class="ph">Placeholder cover</span></span>
+        <time datetime="2024-12-28">December 28, 2024</time>
+        <h2>Surfing Boards</h2>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT — copied from the original site: the page carried only
+       the one line of copy and the Subject / Name / Email / Message
+       form. No heading, no extra text, no field placeholders. -->
+  <section class="view" id="view-contact">
+    <div class="page-head contact-wrap">
+      <p class="big">Drop me a line. Let’s make something happen!</p>
+      <form class="contact" id="contactForm">
+        <label>Subject
+          <input type="text" id="fSubject" autocomplete="off" />
+        </label>
+        <label>Name
+          <input type="text" id="fName" autocomplete="name" required />
+        </label>
+        <label>Email
+          <input type="email" id="fEmail" autocomplete="email" required />
+        </label>
+        <label>Message
+          <textarea id="fMessage" required></textarea>
+        </label>
+        <button class="send" type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+  <!-- ADMIN / CMS — a Format-style dashboard: sidebar navigation on the
+       left, one editing panel per page, and a Publish panel that commits
+       the changes back to the GitHub repo through the GitHub API, so the
+       live GitHub Pages site updates without touching code. Edits live
+       in memory and preview on this device until they are published. -->
+  <section class="view" id="view-admin">
+    <div class="admin-top">
+      <div>
+        <h2 class="admin-h">Site Admin</h2>
+        <p class="admin-sub">Edit your pages and swap and add photos — no code needed. Changes preview right away on this device. When you're ready, Publish sends them to your GitHub repo and the live site updates.</p>
+      </div>
+      <div class="admin-top-actions">
+        <button class="btn ghost" type="button" data-go="home">View site</button>
+        <button class="btn" type="button" id="goPublish">Publish changes</button>
+      </div>
+    </div>
+    <div class="admin-shell">
+      <aside class="admin-side">
+        <nav class="admin-nav" aria-label="Admin sections">
+          <button type="button" data-anav="overview" class="active">Overview</button>
+          <span class="admin-nav-label">Pages</span>
+          <button type="button" data-anav="gallery" data-gallery="home">Home</button>
+          <button type="button" data-anav="gallery" data-gallery="life-style">Life &amp; Style</button>
+          <button type="button" data-anav="gallery" data-gallery="portraiture">Portraiture</button>
+          <button type="button" data-anav="gallery" data-gallery="elements">Elements</button>
+          <button type="button" data-anav="gallery" data-gallery="still-life">Still Life</button>
+          <button type="button" data-anav="motion">Motion</button>
+          <button type="button" data-anav="contact">Contact</button>
+          <span class="admin-nav-label">Site</span>
+          <button type="button" data-anav="publish">Publish to GitHub</button>
+        </nav>
+      </aside>
+      <div class="admin-main">
+        <div class="admin-panel on" id="panel-overview">
+          <h3>Overview</h3>
+          <p class="admin-note">Everything on the site, in one place. Pick a page on the left to start editing.</p>
+          <div class="stat-grid">
+            <div class="stat"><b id="statPhotos">0</b><span>Photos across all galleries</span></div>
+            <div class="stat"><b id="statFilms">0</b><span>Films on Motion</span></div>
+          </div>
+          <h3>How publishing works</h3>
+          <ol class="steps">
+            <li><b>Edit</b> — change text, reorder photos with the arrows, swap a photo, or add new ones.</li>
+            <li><b>Preview</b> — “Apply to site preview” shows the change on the site on this device, so you can look before anything goes live.</li>
+            <li><b>Publish</b> — the Publish panel sends the updated page and any new photos to your GitHub repo. GitHub Pages then rebuilds jimmypham.net with the changes, usually within a minute or two.</li>
+          </ol>
+        </div>
+
+        <div class="admin-panel" id="panel-gallery">
+          <h3 id="galTitle">Gallery</h3>
+          <p class="admin-note">Photos run left to right in this order on the page. Use the arrows to reorder, Replace to swap a photo, or Remove to take one out. Alt text describes the photo for search engines and screen readers.</p>
+          <div id="galList"></div>
+          <div class="cms-add">
+            <button class="btn ghost" type="button" id="galAddBtn">+ Add photo</button>
+            <input type="file" id="galAddFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+            <span class="admin-note" style="margin:0">New photos are uploaded to the repo's assets/ folder when you publish.</span>
+          </div>
+          <button class="btn" type="button" id="galApply">Apply to site preview</button>
+          <span class="cms-status" id="galStatus" role="status"></span>
+        </div>
+
+        <div class="admin-panel" id="panel-motion">
+          <h3>Motion</h3>
+          <p class="admin-note">The six films, in page order. You can rename a film here — the new title is used for its play button and player label when you publish.</p>
+          <div id="filmList"></div>
+          <span class="cms-status" id="filmStatus" role="status"></span>
+        </div>
+
+        <div class="admin-panel" id="panel-journal">
+          <h3>Journal</h3>
+          <p class="admin-note">Your journal posts. Add a new one below — it appears at the top of the Journal page — or remove one you no longer want.</p>
+          <div id="journalList"></div>
+          <h3 style="margin-top:26px">Add a post</h3>
+          <label class="cms-field">Title
+            <input class="cms-input" type="text" id="jTitle" placeholder="e.g. Bangkok, December" />
+          </label>
+          <label class="cms-field">Date
+            <input class="cms-input" type="date" id="jDate" />
+          </label>
+          <div class="cms-add" style="margin-top:0">
+            <button class="btn ghost" type="button" id="jCoverBtn">Choose cover photo (optional)</button>
+            <input type="file" id="jCoverFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+            <span class="admin-note" style="margin:0" id="jCoverName">No cover chosen — the first Home photo is used.</span>
+          </div>
+          <button class="btn" type="button" id="jAdd">Add post</button>
+          <span class="cms-status" id="journalStatus" role="status"></span>
+        </div>
+
+        <div class="admin-panel" id="panel-contact">
+          <h3>Contact</h3>
+          <p class="admin-note">The one line of text on the Contact page, above the form. The form itself — Subject, Name, Email, Message — sends to info@jimmypham.net and stays as it is.</p>
+          <label class="cms-field">Contact page line
+            <textarea class="cms-input" id="contactText" rows="2"></textarea>
+          </label>
+          <button class="btn" type="button" id="contactApply">Apply to site preview</button>
+          <span class="cms-status" id="contactStatus" role="status"></span>
+        </div>
+
+        <div class="admin-panel" id="panel-publish">
+          <h3>Publish to GitHub</h3>
+          <p class="admin-note">This site is hosted free on GitHub Pages, so publishing means committing the updated page back to the GitHub repo it lives in. Fill in the repo details once, paste a GitHub access token, and publish — no code, no command line.</p>
+          <ol class="steps">
+            <li>On github.com, go to <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens</b> and create a token for this site's repo with <b>Contents: Read and write</b> permission.</li>
+            <li>Paste it below. The token is only used from this browser, for this publish — it is never stored on the page or sent anywhere except GitHub.</li>
+          </ol>
+          <label class="cms-field">GitHub username
+            <input class="cms-input" type="text" id="ghOwner" placeholder="your GitHub username" autocomplete="off" />
+          </label>
+          <label class="cms-field">Repository name
+            <input class="cms-input" type="text" id="ghRepo" value="jimmypham-net" autocomplete="off" />
+          </label>
+          <label class="cms-field">Branch
+            <input class="cms-input" type="text" id="ghBranch" value="main" autocomplete="off" />
+          </label>
+          <label class="cms-field">GitHub access token
+            <input class="cms-input" type="password" id="ghToken" placeholder="github_pat_…" autocomplete="off" />
+          </label>
+          <button class="btn" type="button" id="publishBtn">Publish changes to GitHub</button>
+          <div class="pub-status" id="publishStatus" role="status"></div>
+          <h3 style="margin-top:30px">Prefer to commit it yourself?</h3>
+          <p class="admin-note">Download the updated site file with all your edits baked in, then upload it to the repo on github.com (Add file → Upload files) — same result, done by hand. Photos you added still need to be uploaded into the repo's assets/ folder alongside it.</p>
+          <button class="btn ghost" type="button" id="downloadBtn">Download updated index.html</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lb" id="lightbox" role="dialog" aria-label="Photo viewer">
+  <button class="close" id="lbClose" aria-label="Close">×</button>
+  <button class="prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <img id="lbImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" />
+  <button class="next" id="lbNext" aria-label="Next photo">›</button>
+</div>
+
+<!-- player.js, hosted by Bunny: the standard bridge for talking to the
+     Bunny Stream iframe player (play / pause commands, play / pause /
+     ended events). Used by the Motion page's play/pause overlay. -->
+<script src="https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js"></script>
+<script>
+var GALLERIES = {
+  "home": {
+    title: "Home",
+    natural: true,
+    photos: [
+      {src:"assets/home-1.jpg", alt:"Blonde model in a cream draped dress and shell earrings, seated on stone steps", cls:""},
+      {src:"assets/home-2.jpg", alt:"Portrait of a man in a white shirt with glasses hanging from his collar, the sea behind him", cls:""},
+      {src:"assets/home-3.jpg", alt:"Black-and-white photograph of a man with glasses playing an archtop guitar indoors", cls:""},
+      {src:"assets/home-4.jpg", alt:"Model in an orange swim cap and scale-pattern bikini top standing in the desert", cls:""},
+      {src:"assets/home-5.jpg", alt:"Black-and-white photograph of a woman with windswept hair seated among sand dunes", cls:""}
+    ]
+  },
+  "life-style": {
+    title: "Life & Style",
+    /* Order recovered from the archived Life & Style page (June 18, 2025) */
+    photos: [
+      {src:"assets/life-1.jpg", alt:"Woman in an orange swim cap and scale-pattern bikini top standing in the desert", cls:"r-tall"},
+      {src:"assets/life-2.jpg", alt:"Girl mid-jump above an orange couch wearing a stethoscope", cls:"r-tall"},
+      {src:"assets/life-3.jpg", alt:"Black-and-white photograph of a woman with windswept hair seated among sand dunes", cls:"r-sq"},
+      {src:"assets/life-4.jpg", alt:"Man with an afro in a navy shirt and espadrilles seated on a ledge", cls:"r-tall"},
+      {src:"assets/life-5.jpg", alt:"Woman in a cream draped dress with shell earrings seated on stone steps", cls:"r-wide"},
+      {src:"assets/life-6.jpg", alt:"Black-and-white photograph of a woman in a sweater against draped curtains", cls:"r-wide"},
+      {src:"assets/life-7.jpg", alt:"Man in a white shirt with glasses hanging from his collar, the sea behind him", cls:"r-sq"},
+      {src:"assets/life-8.jpg", alt:"Black-and-white photograph of a woman at the edge of a pool", cls:"r-sq"},
+      {src:"assets/life-9.jpg", alt:"Man in a white t-shirt standing by tall windows", cls:"r-cine"},
+      {src:"assets/life-10.jpg", alt:"Black-and-white photograph of a woman in profile", cls:"r-wide"},
+      {src:"assets/life-11.jpg", alt:"Man swimming, seen from overhead", cls:"r-wide"},
+      {src:"assets/life-12.jpg", alt:"Woman in a blue sweater standing in tall grass at dusk", cls:"r-wide"},
+      {src:"assets/life-13.jpg", alt:"Woman in a wide straw hat", cls:"r-wide"},
+      {src:"assets/life-14.jpg", alt:"Person in a green cap, bandana and tie-dye sweatshirt on a city street", cls:"r-sq"}
+    ]
+  },
+  "portraiture": {
+    title: "Portraiture",
+    /* Order recovered from the archived Portraiture page (June 18, 2025).
+       Two photos from the original gallery (IMG_7837, NC) have not been
+       uploaded yet; the rest follow the original sequence. */
+    photos: [
+      {src:"assets/port-1.jpg", alt:"Woman beside stacks of colorful textiles", cls:"r-sq"},
+      {src:"assets/port-2.jpg", alt:"Woman in a colorful poncho at the beach", cls:"r-sq"},
+      {src:"assets/port-3.jpg", alt:"Couple with a guitar at a piano", cls:"r-wide"},
+      {src:"assets/port-4.jpg", alt:"Woman wearing a face mask writing at a table", cls:"r-sq"},
+      {src:"assets/port-5.jpg", alt:"Man crouching by a pool at sunset", cls:"r-sq"},
+      {src:"assets/port-6.jpg", alt:"Man with sunglasses on a motorcycle", cls:"r-wide"},
+      {src:"assets/port-7.jpg", alt:"Man with an afro and tie-dye shirt by a red motorcycle", cls:"r-sq"},
+      {src:"assets/port-8.jpg", alt:"Man with glasses seen through a car window", cls:"r-sq"},
+      {src:"assets/port-9.jpg", alt:"Woman in a hat holding wool", cls:"r-tall"},
+      {src:"assets/port-10.jpg", alt:"Man on an orange motorcycle at dusk", cls:"r-tall"},
+      {src:"assets/port-11.jpg", alt:"Man sitting in a tree", cls:"r-sq"},
+      {src:"assets/port-12.jpg", alt:"Black-and-white portrait of a man in an apron", cls:"r-sq"},
+      {src:"assets/port-13.jpg", alt:"Man with a hat and ukulele leaning on a barn door", cls:"r-sq"},
+      {src:"assets/port-14.jpg", alt:"Woman in a green shirt holding a tomatillo, seated outdoors with a bowl of husked fruit", cls:"r-sq"},
+      {src:"assets/port-15.jpg", alt:"Woman in profile eating a piece of fruit by a window, holding herbs", cls:"r-tall"},
+      {src:"assets/port-16.jpg", alt:"Man lying on a cot in a workshop beneath hanging clothes", cls:"r-wide"},
+      {src:"assets/port-17.jpg", alt:"Black-and-white photograph of a man with glasses playing an archtop guitar on a bed", cls:"r-wide"},
+      {src:"assets/port-18.jpg", alt:"Smiling woman in blue gloves holding up a length of dyed fabric outdoors", cls:"r-tall"},
+      {src:"assets/port-19.jpg", alt:"Chefs working in a kitchen, a man in a striped shirt and apron tasting from a spoon", cls:"r-wide"},
+      {src:"assets/port-20.jpg", alt:"Woman in profile with long brown hair against a wall of patterned tiles", cls:"r-tall"},
+      {src:"assets/port-21.jpg", alt:"Two people in blue shirts floating in dark water with their arms outstretched", cls:"r-sq"}
+    ]
+  },
+  "elements": {
+    title: "Elements",
+    photos: [
+      {src:"assets/elem-1.jpg", alt:"Brown horse in profile with a long dark mane and halter, desert hills behind a blue fence", cls:"r-sq"},
+      {src:"assets/elem-2.jpg", alt:"Two weathered wooden huts on sand beneath a towering white cloud and blue sky", cls:"r-sq"},
+      {src:"assets/elem-3.jpg", alt:"Layered mountain ridges fading into haze beneath a pale sky", cls:"r-sq"},
+      {src:"assets/elem-4.jpg", alt:"Concrete courtyard flanked by symmetrical buildings under a deep blue sky, a lone figure walking toward the sea", cls:"r-sq"},
+      {src:"assets/elem-5.jpg", alt:"Shadows of two figures cast across a sunlit wood-paneled wall", cls:"r-tall"},
+      {src:"assets/elem-6.jpg", alt:"View from inside a dark sea cave, a person's legs and hands on wet sand with the ocean beyond", cls:"r-wide"},
+      {src:"assets/elem-7.jpg", alt:"Aerial view from above of colorful fishing boats resting on dry sand among scrub", cls:"r-sq"},
+      {src:"assets/elem-8.jpg", alt:"Black-and-white aerial photograph of a surfer carrying a board along the shoreline, casting a long shadow above the foam", cls:"r-wide"},
+      {src:"assets/elem-9.jpg", alt:"Aerial view from above of three horses on green pasture casting long shadows", cls:"r-cine"},
+      {src:"assets/elem-10.jpg", alt:"Aerial view from above of a circular stone arrangement in a forest clearing with people gathered around it", cls:"r-tall"},
+      {src:"assets/elem-11.jpg", alt:"Aerial view of a rust-red salt lake edged with white salt, a lone figure standing on the pale shore", cls:"r-wide"},
+      {src:"assets/elem-12.jpg", alt:"Close-up of sea foam and spray sparkling over dark water and wet sand", cls:"r-wide"},
+      {src:"assets/elem-13.jpg", alt:"Surfer silhouetted against the setting sun while kneeling in the ocean", cls:"r-wide"},
+      {src:"assets/elem-14.jpg", alt:"Woman in profile with sunlit hair blowing in golden light", cls:"r-wide"},
+      {src:"assets/elem-15.jpg", alt:"Underwater photograph of a man in red shorts seen from behind above a rocky seabed", cls:"r-wide"},
+      {src:"assets/elem-16.jpg", alt:"Underwater silhouette of a swimmer seen from below against the rippled surface", cls:"r-wide"},
+      {src:"assets/elem-17.jpg", alt:"Herd of llamas and alpacas on a high desert plain with a herder, mountains and blue sky beyond", cls:"r-wide"},
+      {src:"assets/elem-18.jpg", alt:"Top-down view of a person's legs standing in dark water scattered with fallen leaves", cls:"r-sq"},
+      {src:"assets/elem-19.jpg", alt:"Underwater view looking up through blue water and foam toward the surface, a diver silhouetted below", cls:"r-wide"}
+    ]
+  },
+  "still-life": {
+    title: "Still Life",
+    /* Order recovered from the archived Still Life page (June 18, 2025) */
+    photos: [
+      {src:"assets/still-1.jpg", alt:"Hands holding a cluster of white star-shaped flowers over grass", cls:"r-sq"},
+      {src:"assets/still-2.jpg", alt:"Cucumber cocktail garnished with herbs resting on a banana leaf", cls:"r-tall"},
+      {src:"assets/still-3.jpg", alt:"Fried chicken leg with herbs on a ceramic plate", cls:"r-sq"},
+      {src:"assets/still-4.jpg", alt:"Hands holding a purple cabbage leaf cup filled with salad and a charred lemon half", cls:"r-wide"},
+      {src:"assets/still-5.jpg", alt:"Hand holding a glass bowl with a quartz crystal, yellow trumpet flowers beside it", cls:"r-tall"},
+      {src:"assets/still-6.jpg", alt:"Beet dip topped with chickpeas and nasturtium leaves in a stone bowl", cls:"r-tall"},
+      {src:"assets/still-7.jpg", alt:"Two Nomadica wine cans with glasses of red and rosé wine against dark wood", cls:"r-tall"},
+      {src:"assets/still-8.jpg", alt:"Hand marking a film contact sheet with a red pencil", cls:"r-cine"},
+      {src:"assets/still-9.jpg", alt:"Overhead table spread of Vietnamese dishes, herbs and dipping bowls", cls:"r-wide"},
+      {src:"assets/still-10.jpg", alt:"Hands crushing pistachios in a dark stone bowl", cls:"r-tall"},
+      {src:"assets/still-11.jpg", alt:"Hand holding a tray of herbs, edible flowers and garnishes over a parquet floor", cls:"r-wide"},
+      {src:"assets/still-12.jpg", alt:"Close-up of a stacked tower of seed crackers, radish slices and green spread", cls:"r-tall"},
+      {src:"assets/still-13.jpg", alt:"Person in a white apron holding the stacked cracker tower on a wooden board", cls:"r-sq"}
+    ]
+  }
+};
+
+/* Build gallery views — images only, one horizontal row, no text */
+Object.keys(GALLERIES).forEach(function(key){
+  var g = GALLERIES[key];
+  var tiles = g.photos.map(function(p,i){
+    return '<button class="tile '+p.cls+'" data-lb="'+key+':'+i+'" aria-label="Enlarge photo"><img src="'+p.src+'" alt="'+p.alt+'" loading="lazy" /></button>';
+  }).join("");
+  document.getElementById("view-"+key).innerHTML =
+    '<div class="gallery-grid'+(g.natural ? ' natural' : '')+'">'+tiles+'</div>';
+});
+
+/* Films — the Motion page's six Bunny Stream films (library 805310),
+   organized the way the original site had them. The archived Motion
+   page (June 18, 2025) ran nine Vimeo embeds in this order: Proyecto
+   Alpaca, Velvet Spring 2020, Mission Workshop Cycling Collection,
+   MRE, Baja Sur, Yvette Tokyo, Henry Hargreaves — Metal in Our
+   Cereal, Teaser I, Sean Lotman | Sunlanders. Five of the six Bunny
+   films are those same pieces, so they follow that original sequence;
+   the four originals with no Bunny version (MRE, Yvette Tokyo, Henry
+   Hargreaves, Teaser I) are simply absent, and Fabi0 Bernardini —
+   which does not appear on the archived page — runs last. Each film
+   is mocked the way the old site's player behaved: its poster frame
+   (the still Bunny holds for that video, saved into assets/) with one
+   centered play button. The Bunny iframe itself is only loaded on the
+   first click, with autoplay on; from then on the button hides while
+   the film plays, reappears as a pause button when the film is
+   hovered, and pauses on click — driven through Bunny's player.js
+   bridge, with the button state also flipped directly so the mock
+   stays responsive even if an event is missed. */
+var BUNNY = [
+  {id:"14eb648f-f06a-4d6e-b1dd-081f0aef2624", title:"Ioan Proyecto Alpaca", poster:"assets/film-1.jpg"},
+  {id:"5b06e70c-fb37-431b-8f24-f48df0aec303", title:"Velvet Spring", poster:"assets/film-2.jpg"},
+  {id:"e2bf1296-f0b8-4a2f-a903-a6fc33102ea4", title:"Mission Workshop × Acre Supply", poster:"assets/film-3.jpg"},
+  {id:"113e749f-815a-4b86-97e0-a6597eafff8d", title:"Baja Sur", poster:"assets/film-4.jpg"},
+  {id:"ea2dd99f-a5fa-443e-ae70-e9f60e5e74c2", title:"Sean Lotman", poster:"assets/film-5.jpg"},
+  {id:"d068812f-3abf-4495-86e9-84f0f198f909", title:"Fabi0 Bernardini", poster:"assets/film-6.jpg"}
+];
+var BUNNY_PARAMS = "?autoplay=true&muted=false&loop=false&preload=true&responsive=true&compactControls=true&showSpeed=false&showHeatmap=false&chromecast=false&disableAirPlay=true";
+document.getElementById("films").innerHTML = BUNNY.map(function(f,i){
+  return '<div class="film" data-film="'+i+'"><div class="frame">'
+    + '<img class="poster" src="'+f.poster+'" alt="Poster frame for the film '+f.title+'" />'
+    + '<div class="slot"></div>'
+    + '<button class="veil" type="button" aria-label="Play '+f.title+'">'
+    + '<span class="pbtn">'
+    + '<svg class="ic-play" width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0 L22 13 L0 26 Z"/></svg>'
+    + '<svg class="ic-pause" width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M0 0 H8 V26 H0 Z M14 0 H22 V26 H14 Z"/></svg>'
+    + '</span></button>'
+    + '</div></div>';
+}).join("");
+
+var filmState = [];
+function setFilmPlaying(wrap, veil, f, playing){
+  wrap.classList.toggle("playing", playing);
+  veil.setAttribute("aria-label", (playing ? "Pause " : "Play ") + f.title);
+}
+function startFilm(wrap, veil, idx){
+  var f = BUNNY[idx];
+  var iframe = document.createElement("iframe");
+  iframe.src = "https://player.mediadelivery.net/embed/805310/" + f.id + BUNNY_PARAMS;
+  iframe.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
+  iframe.setAttribute("allowfullscreen", "");
+  iframe.title = f.title + " — film by Jimmy Pham";
+  wrap.querySelector(".slot").appendChild(iframe);
+  var poster = wrap.querySelector(".poster");
+  if (poster) poster.style.display = "none";
+  var st = {player:null, started:true};
+  filmState[idx] = st;
+  if (window.playerjs && playerjs.Player){
+    try {
+      st.player = new playerjs.Player(iframe);
+      st.player.on("play", function(){ setFilmPlaying(wrap, veil, f, true); });
+      st.player.on("pause", function(){ setFilmPlaying(wrap, veil, f, false); });
+      st.player.on("ended", function(){ setFilmPlaying(wrap, veil, f, false); });
+    } catch (err) { st.player = null; }
+  }
+  setFilmPlaying(wrap, veil, f, true);
+}
+document.getElementById("films").addEventListener("click", function(e){
+  var veil = e.target.closest(".veil");
+  if (!veil) return;
+  var wrap = veil.closest(".film");
+  var idx = parseInt(wrap.getAttribute("data-film"), 10);
+  var st = filmState[idx];
+  if (!st || !st.started){ startFilm(wrap, veil, idx); return; }
+  if (wrap.classList.contains("playing")){
+    if (st.player) st.player.pause();
+    setFilmPlaying(wrap, veil, BUNNY[idx], false);
+  } else {
+    if (st.player) st.player.play();
+    setFilmPlaying(wrap, veil, BUNNY[idx], true);
+  }
+});
+
+/* Routing */
+var VIEWS = ["home","life-style","portraiture","elements","still-life","motion","contact","admin"];
+function closeMenu(){
+  document.getElementById("menuOverlay").classList.remove("open");
+  var b = document.getElementById("burger");
+  b.classList.remove("open");
+  b.setAttribute("aria-expanded", "false");
+  b.setAttribute("aria-label", "Open menu");
+}
+function show(name){
+  if (VIEWS.indexOf(name) === -1) name = "home";
+  VIEWS.forEach(function(v){ document.getElementById("view-"+v).classList.toggle("on", v===name); });
+  closeMenu();
+  window.scrollTo({top:0});
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-go]");
+  if (t){ e.preventDefault(); var v=t.getAttribute("data-go"); if (location.hash !== "#"+v) location.hash = v; show(v); }
+});
+window.addEventListener("hashchange", function(){ show(location.hash.replace("#","")); });
+
+/* Menu overlay — the original theme's behavior: the burger toggles the
+   overlay; the Stills category expands its sub-list on click */
+var burger = document.getElementById("burger"), overlay = document.getElementById("menuOverlay");
+burger.addEventListener("click", function(){
+  var open = overlay.classList.toggle("open");
+  burger.classList.toggle("open", open);
+  burger.setAttribute("aria-expanded", open);
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+var catBtn = document.getElementById("stillsCat"), subList = document.getElementById("stillsSub");
+catBtn.addEventListener("click", function(){
+  var open = subList.classList.toggle("open");
+  catBtn.setAttribute("aria-expanded", open);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") closeMenu();
+});
+
+/* Lightbox */
+var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg");
+var lbList = [], lbIdx = 0;
+function openLb(list, idx){
+  lbList = list; lbIdx = idx; renderLb(); lb.classList.add("open");
+}
+function renderLb(){
+  var p = lbList[lbIdx];
+  lbImg.src = p.src; lbImg.alt = p.alt;
+}
+function stepLb(d){ lbIdx = (lbIdx + d + lbList.length) % lbList.length; renderLb(); }
+document.addEventListener("click", function(e){
+  var t = e.target.closest("[data-lb]");
+  if (!t) return;
+  var parts = t.getAttribute("data-lb").split(":");
+  openLb(GALLERIES[parts[0]].photos, parseInt(parts[1],10));
+});
+document.getElementById("lbClose").addEventListener("click", function(){ lb.classList.remove("open"); });
+document.getElementById("lbPrev").addEventListener("click", function(){ stepLb(-1); });
+document.getElementById("lbNext").addEventListener("click", function(){ stepLb(1); });
+lb.addEventListener("click", function(e){ if (e.target === lb) lb.classList.remove("open"); });
+document.addEventListener("keydown", function(e){
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") lb.classList.remove("open");
+  if (e.key === "ArrowLeft") stepLb(-1);
+  if (e.key === "ArrowRight") stepLb(1);
+});
+
+/* Contact form -> opens the visitor's mail app addressed to
+   info@jimmypham.net (the site's Google Workspace inbox) */
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var subject = document.getElementById("fSubject").value.trim() || "Website inquiry";
+  var name = document.getElementById("fName").value.trim();
+  var email = document.getElementById("fEmail").value.trim();
+  var msg = document.getElementById("fMessage").value.trim();
+  var body = msg + "\n\n— " + name + " (" + email + ")";
+  window.location.href = "mailto:info@jimmypham.net?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+});
+
+/* ================= Admin / CMS =================
+   All edits live in this in-memory state. Nothing is written anywhere
+   until Publish: publishing uploads any new photos to assets/ in the
+   repo and commits a rebuilt index.html through the GitHub Contents
+   API, which is what makes the changes real on the GitHub Pages site. */
+var cms = {
+  galleries: JSON.parse(JSON.stringify(GALLERIES)),
+  films: JSON.parse(JSON.stringify(BUNNY)),
+  contact: "Drop me a line. Let’s make something happen!",
+  journal: [
+    {title:"Lunar New Year & Art Tings", date:"2025-02-10", label:"February 10, 2025", src:"assets/journal-lunar.webp", alt:"Red lanterns glowing at a Lunar New Year celebration", badge:true},
+    {title:"Japan 2025", date:"2025-01-22", label:"January 22, 2025", src:"assets/journal-japan.jpg", alt:"A neon-lit Tokyo street at night with a lone pedestrian", badge:true},
+    {title:"Philippino Sojourn", date:"2025-01-09", label:"January 9, 2025", src:"assets/journal-phil.jpg", alt:"Turquoise water and an outrigger boat on a Philippine beach", badge:true},
+    {title:"Surfing Boards", date:"2024-12-28", label:"December 28, 2024", src:"assets/journal-surf.jpg", alt:"A surfer inside the barrel of a turquoise wave", badge:true}
+  ],
+  pending: {},        /* repo path -> data URL, for photos added/replaced here */
+  galleryKey: "home",
+  journalCover: null  /* {src, preview} for the post being composed */
+};
+function cmsEsc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+function cmsPhotoCount(){
+  return Object.keys(cms.galleries).reduce(function(n,k){ return n + cms.galleries[k].photos.length; }, 0);
+}
+function cmsStats(){
+  document.getElementById("statPhotos").textContent = cmsPhotoCount();
+  document.getElementById("statFilms").textContent = cms.films.length;
+  var sp = document.getElementById("statPosts");
+  if (sp) sp.textContent = cms.journal.length;
+}
+
+/* --- admin navigation --- */
+function showAdminPanel(name){
+  ["overview","gallery","motion","journal","contact","publish"].forEach(function(p){
+    document.getElementById("panel-"+p).classList.toggle("on", p === name);
+  });
+  document.querySelectorAll("[data-anav]").forEach(function(b){
+    var on = b.getAttribute("data-anav") === name &&
+      (name !== "gallery" || b.getAttribute("data-gallery") === cms.galleryKey);
+    b.classList.toggle("active", on);
+  });
+}
+document.querySelector(".admin-nav").addEventListener("click", function(e){
+  var b = e.target.closest("[data-anav]");
+  if (!b) return;
+  var name = b.getAttribute("data-anav");
+  if (name === "gallery"){ cms.galleryKey = b.getAttribute("data-gallery"); renderGalleryEditor(); }
+  showAdminPanel(name);
+});
+document.getElementById("goPublish").addEventListener("click", function(){ showAdminPanel("publish"); });
+
+/* --- gallery editor --- */
+function renderGalleryEditor(){
+  var g = cms.galleries[cms.galleryKey];
+  document.getElementById("galTitle").textContent = g.title;
+  document.getElementById("galStatus").textContent = "";
+  document.getElementById("galList").innerHTML = g.photos.map(function(p,i){
+    return '<div class="cms-row">'
+      + '<img src="'+cmsEsc(p.preview || p.src)+'" alt="" />'
+      + '<div class="grow"><input class="cms-input" type="text" data-alt="'+i+'" value="'+cmsEsc(p.alt)+'" aria-label="Alt text for photo '+(i+1)+'" />'
+      + '<div class="fname">'+cmsEsc(p.src)+'</div></div>'
+      + '<div class="cms-actions">'
+      + '<button class="btn ghost small" type="button" data-move="-1" data-i="'+i+'" aria-label="Move photo up">↑</button>'
+      + '<button class="btn ghost small" type="button" data-move="1" data-i="'+i+'" aria-label="Move photo down">↓</button>'
+      + '<button class="btn ghost small" type="button" data-replace="'+i+'">Replace</button>'
+      + '<button class="btn danger small" type="button" data-remove="'+i+'">Remove</button>'
+      + '</div></div>';
+  }).join("");
+}
+var replaceIdx = null;
+var hiddenPicker = document.createElement("input");
+hiddenPicker.type = "file";
+hiddenPicker.accept = "image/jpeg,image/png,image/webp,image/gif";
+hiddenPicker.addEventListener("change", function(){
+  var file = hiddenPicker.files && hiddenPicker.files[0];
+  hiddenPicker.value = "";
+  if (!file || replaceIdx === null) return;
+  readPhotoFile(file, function(path, dataUrl){
+    var p = cms.galleries[cms.galleryKey].photos[replaceIdx];
+    p.src = path; p.preview = dataUrl;
+    cms.pending[path] = dataUrl;
+    replaceIdx = null;
+    renderGalleryEditor();
+  });
+});
+function readPhotoFile(file, cb){
+  var reader = new FileReader();
+  reader.onload = function(){
+    var safe = file.name.replace(/[^A-Za-z0-9._-]/g, "-");
+    cb("assets/" + safe, reader.result);
+  };
+  reader.readAsDataURL(file);
+}
+document.getElementById("galList").addEventListener("click", function(e){
+  var photos = cms.galleries[cms.galleryKey].photos;
+  var mv = e.target.closest("[data-move]");
+  if (mv){
+    var i = parseInt(mv.getAttribute("data-i"),10), j = i + parseInt(mv.getAttribute("data-move"),10);
+    if (j < 0 || j >= photos.length) return;
+    var tmp = photos[i]; photos[i] = photos[j]; photos[j] = tmp;
+    renderGalleryEditor(); return;
+  }
+  var rp = e.target.closest("[data-replace]");
+  if (rp){ replaceIdx = parseInt(rp.getAttribute("data-replace"),10); hiddenPicker.click(); return; }
+  var rm = e.target.closest("[data-remove]");
+  if (rm){ photos.splice(parseInt(rm.getAttribute("data-remove"),10),1); renderGalleryEditor(); cmsStats(); }
+});
+document.getElementById("galList").addEventListener("input", function(e){
+  var inp = e.target.closest("[data-alt]");
+  if (inp) cms.galleries[cms.galleryKey].photos[parseInt(inp.getAttribute("data-alt"),10)].alt = inp.value;
+});
+document.getElementById("galAddBtn").addEventListener("click", function(){
+  document.getElementById("galAddFile").click();
+});
+document.getElementById("galAddFile").addEventListener("change", function(){
+  var input = this, file = input.files && input.files[0];
+  input.value = "";
+  if (!file) return;
+  readPhotoFile(file, function(path, dataUrl){
+    cms.galleries[cms.galleryKey].photos.push({src:path, alt:file.name.replace(/\.[^.]+$/,"").replace(/[-_]+/g," "), cls:"r-wide", preview:dataUrl});
+    cms.pending[path] = dataUrl;
+    renderGalleryEditor(); cmsStats();
+  });
+});
+
+/* --- apply edits to the live site preview (this device, in memory) --- */
+function renderGalleriesFrom(state){
+  Object.keys(state).forEach(function(key){
+    var g = state[key];
+    var tiles = g.photos.map(function(p,i){
+      return '<button class="tile '+p.cls+'" data-lb="'+key+':'+i+'" aria-label="Enlarge photo"><img src="'+cmsEsc(p.preview || p.src)+'" alt="'+cmsEsc(p.alt)+'" loading="lazy" /></button>';
+    }).join("");
+    document.getElementById("view-"+key).innerHTML =
+      '<div class="gallery-grid'+(g.natural ? ' natural' : '')+'">'+tiles+'</div>';
+  });
+  /* Keep the lightbox reading the same photos the visitor sees */
+  Object.keys(state).forEach(function(key){
+    GALLERIES[key].photos = state[key].photos.map(function(p){
+      return {src:p.preview || p.src, alt:p.alt, cls:p.cls};
+    });
+  });
+}
+document.getElementById("galApply").addEventListener("click", function(){
+  renderGalleriesFrom(cms.galleries);
+  document.getElementById("galStatus").textContent = "Preview updated — open the page from the menu to see it. Publish to make it live for everyone.";
+});
+
+/* --- motion editor --- */
+function renderFilmEditor(){
+  document.getElementById("filmList").innerHTML = cms.films.map(function(f,i){
+    return '<div class="cms-row"><img src="'+cmsEsc(f.poster)+'" alt="" />'
+      + '<div class="grow"><input class="cms-input" type="text" data-film-title="'+i+'" value="'+cmsEsc(f.title)+'" aria-label="Film title" /></div></div>';
+  }).join("");
+}
+document.getElementById("filmList").addEventListener("input", function(e){
+  var inp = e.target.closest("[data-film-title]");
+  if (inp){
+    cms.films[parseInt(inp.getAttribute("data-film-title"),10)].title = inp.value;
+    document.getElementById("filmStatus").textContent = "Title updated in the editor — it goes live when you publish.";
+  }
+});
+
+/* --- journal editor --- */
+function renderJournalEditor(){
+  document.getElementById("journalList").innerHTML = cms.journal.map(function(p,i){
+    return '<div class="cms-row"><img src="'+cmsEsc(p.preview || p.src)+'" alt="" />'
+      + '<div class="grow"><b>'+cmsEsc(p.title)+'</b><div class="fname">'+cmsEsc(p.label)+'</div></div>'
+      + '<div class="cms-actions"><button class="btn danger small" type="button" data-jremove="'+i+'">Remove</button></div></div>';
+  }).join("");
+}
+document.getElementById("journalList").addEventListener("click", function(e){
+  var rm = e.target.closest("[data-jremove]");
+  if (rm){ cms.journal.splice(parseInt(rm.getAttribute("data-jremove"),10),1); renderJournalEditor(); renderJournalSite(); cmsStats(); }
+});
+document.getElementById("jCoverBtn").addEventListener("click", function(){
+  document.getElementById("jCoverFile").click();
+});
+document.getElementById("jCoverFile").addEventListener("change", function(){
+  var input = this, file = input.files && input.files[0];
+  input.value = "";
+  if (!file) return;
+  readPhotoFile(file, function(path, dataUrl){
+    cms.journalCover = {src:path, preview:dataUrl};
+    cms.pending[path] = dataUrl;
+    document.getElementById("jCoverName").textContent = file.name;
+  });
+});
+function monthLabel(iso){
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var parts = String(iso || "").split("-");
+  if (parts.length !== 3) return iso || "";
+  return months[parseInt(parts[1],10)-1] + " " + parseInt(parts[2],10) + ", " + parts[0];
+}
+document.getElementById("jAdd").addEventListener("click", function(){
+  var title = document.getElementById("jTitle").value.trim();
+  var date = document.getElementById("jDate").value;
+  var status = document.getElementById("journalStatus");
+  if (!title){ status.textContent = "Give the post a title first."; return; }
+  if (!date){ status.textContent = "Pick a date for the post."; return; }
+  var cover = cms.journalCover || {src:"assets/home-1.jpg", preview:null};
+  cms.journal.unshift({title:title, date:date, label:monthLabel(date), src:cover.src, preview:cover.preview || null, alt:title, badge:false});
+  cms.journalCover = null;
+  document.getElementById("jTitle").value = "";
+  document.getElementById("jDate").value = "";
+  document.getElementById("jCoverName").textContent = "No cover chosen — the first Home photo is used.";
+  status.textContent = "Post added — it's live in the preview. Publish to put it on the site for everyone.";
+  renderJournalEditor(); renderJournalSite(); cmsStats();
+});
+function renderJournalSite(){
+  document.querySelector("#view-journal .posts").innerHTML = cms.journal.map(function(p){
+    return '<a class="post" href="#journal" data-go="journal">'
+      + '<span class="imgwrap" style="position:relative;display:block"><img src="'+cmsEsc(p.preview || p.src)+'" alt="'+cmsEsc(p.alt)+'" />'
+      + (p.badge ? '<span class="ph">Placeholder cover</span>' : '') + '</span>'
+      + '<time datetime="'+cmsEsc(p.date)+'">'+cmsEsc(p.label)+'</time>'
+      + '<h2>'+cmsEsc(p.title)+'</h2></a>';
+  }).join("");
+}
+
+/* --- contact editor --- */
+document.getElementById("contactText").value = cms.contact;
+document.getElementById("contactApply").addEventListener("click", function(){
+  cms.contact = document.getElementById("contactText").value.trim() || cms.contact;
+  document.querySelector("#view-contact .big").textContent = cms.contact;
+  document.getElementById("contactStatus").textContent = "Preview updated — check the Contact page. Publish to make it live for everyone.";
+});
+
+/* --- building the updated index.html from the CMS state --- */
+function serializedGalleries(){
+  var out = {};
+  Object.keys(cms.galleries).forEach(function(key){
+    var g = cms.galleries[key];
+    var copy = {title:g.title};
+    if (g.natural) copy.natural = true;
+    copy.photos = g.photos.map(function(p){ return {src:p.src, alt:p.alt, cls:p.cls}; });
+    out[key] = copy;
+  });
+  return out;
+}
+function journalPostsHtml(){
+  return cms.journal.map(function(p){
+    return '      <a class="post" href="#journal" data-go="journal">\n'
+      + '        <span class="imgwrap" style="position:relative;display:block"><img src="'+cmsEsc(p.src)+'" alt="'+cmsEsc(p.alt)+'" />'
+      + (p.badge ? '<span class="ph">Placeholder cover</span>' : '') + '</span>\n'
+      + '        <time datetime="'+cmsEsc(p.date)+'">'+cmsEsc(p.label)+'</time>\n'
+      + '        <h2>'+cmsEsc(p.title)+'</h2>\n'
+      + '      </a>';
+  }).join("\n");
+}
+function spliceBlock(html, startMarker, endMarker, replacement){
+  var s = html.indexOf(startMarker);
+  if (s === -1) return html;
+  var e = html.indexOf(endMarker, s);
+  if (e === -1) return html;
+  return html.slice(0, s) + replacement + html.slice(e + endMarker.length);
+}
+function buildUpdatedHtml(original){
+  var html = original;
+  html = spliceBlock(html, "var GALLERIES = ", "\n};",
+    "var GALLERIES = " + JSON.stringify(serializedGalleries(), null, 2));
+  html = spliceBlock(html, "var BUNNY = ", "\n];",
+    "var BUNNY = " + JSON.stringify(cms.films.map(function(f){ return {id:f.id, title:f.title, poster:f.poster}; }), null, 2));
+  html = html.replace(/(<p class="big">)[\s\S]*?(<\/p>)/, function(m, a, b){ return a + cmsEsc(cms.contact) + b; });
+  var ps = html.indexOf('<div class="posts">');
+  if (ps !== -1){
+    var pe = html.indexOf("</section>", ps);
+    if (pe !== -1){
+      html = html.slice(0, ps) + '<div class="posts">\n' + journalPostsHtml() + '\n    </div>\n  ' + html.slice(pe);
+    }
+  }
+  return html;
+}
+function b64Encode(str){ return btoa(unescape(encodeURIComponent(str))); }
+function b64Decode(b64){ return decodeURIComponent(escape(atob(String(b64).replace(/\s/g, "")))); }
+
+/* --- publish: commit photos + index.html to GitHub via the API --- */
+document.getElementById("publishBtn").addEventListener("click", function(){
+  var status = document.getElementById("publishStatus");
+  var owner = document.getElementById("ghOwner").value.trim();
+  var repo = document.getElementById("ghRepo").value.trim();
+  var branch = document.getElementById("ghBranch").value.trim() || "main";
+  var token = document.getElementById("ghToken").value.trim();
+  status.classList.remove("err");
+  if (!owner || !repo){ status.textContent = "Enter your GitHub username and the repository name first."; status.classList.add("err"); return; }
+  if (!token){ status.textContent = "Paste a GitHub access token first — see the steps above. The token never leaves this browser except to talk to GitHub."; status.classList.add("err"); return; }
+  var api = "https://api.github.com/repos/" + encodeURIComponent(owner) + "/" + encodeURIComponent(repo);
+  var headers = {"Authorization":"Bearer " + token, "Accept":"application/vnd.github+json", "Content-Type":"application/json"};
+  function gh(path, opts){
+    opts = opts || {};
+    opts.headers = headers;
+    return fetch(api + path, opts).then(function(r){
+      return r.json().catch(function(){ return {}; }).then(function(body){
+        if (!r.ok) throw new Error((body && body.message) || ("GitHub returned " + r.status));
+        return body;
+      });
+    });
+  }
+  function putFile(path, contentB64, message){
+    return gh("/contents/" + path.split("/").map(encodeURIComponent).join("/") + "?ref=" + encodeURIComponent(branch))
+      .then(function(cur){ return cur.sha; }, function(){ return null; })
+      .then(function(sha){
+        var body = {message:message, content:contentB64, branch:branch};
+        if (sha) body.sha = sha;
+        return gh("/contents/" + path.split("/").map(encodeURIComponent).join("/"), {method:"PUT", body:JSON.stringify(body)});
+      });
+  }
+  status.textContent = "Publishing… uploading photos first.";
+  var paths = Object.keys(cms.pending);
+  var chain = Promise.resolve();
+  paths.forEach(function(path){
+    chain = chain.then(function(){
+      return putFile(path, String(cms.pending[path]).split(",")[1] || "", "Add photo " + path + " via Site Admin");
+    });
+  });
+  chain.then(function(){
+    status.textContent = "Photos uploaded. Reading the current index.html from the repo…";
+    return gh("/contents/index.html?ref=" + encodeURIComponent(branch));
+  }).then(function(cur){
+    var updated = buildUpdatedHtml(b64Decode(cur.content));
+    status.textContent = "Committing the updated page…";
+    return gh("/contents/index.html", {method:"PUT", body:JSON.stringify({
+      message:"Update site content via Site Admin", content:b64Encode(updated), sha:cur.sha, branch:branch
+    })});
+  }).then(function(res){
+    cms.pending = {};
+    var link = res && res.commit && res.commit.html_url ? "\nCommit: " + res.commit.html_url : "";
+    status.textContent = "Published. Your changes are committed to " + owner + "/" + repo + " (" + branch + "). GitHub Pages rebuilds the live site from the repo, usually within a minute or two." + link;
+  }).catch(function(err){
+    status.classList.add("err");
+    status.textContent = "Publish didn't go through: " + err.message + "\nCheck the username, repo name and branch, and that the token has Contents read/write access to this repo — then try again. Your edits are still here in the editor.";
+  });
+});
+
+/* --- download the updated file (manual commit fallback) --- */
+document.getElementById("downloadBtn").addEventListener("click", function(){
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  var updated = buildUpdatedHtml(html);
+  var blob = new Blob([updated], {type:"text/html"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+});
+
+renderGalleryEditor();
+renderFilmEditor();
+renderJournalEditor();
+cmsStats();
+
+show(location.hash.replace("#","") || "home");
+</script>
+<script>
+/* Font loader. The @font-face rules above are not enough on their own:
+   in the packaged build the stylesheet's font URLs are swapped for
+   placeholders that the host rewrites back to the real files, and on
+   the user's client that hand-off has previously failed to deliver a
+   font, dropping the logo and headings to a fallback face. Fetching the
+   exact same bundled woff2 files and registering them through the
+   FontFace API loads each font from its raw bytes, bypassing stylesheet
+   URL rewriting entirely. If a fetch fails, the @font-face rules and
+   the fallback stacks still apply. */
+(function(){
+  if (!window.FontFace || !document.fonts || !document.fonts.add || !window.fetch) return;
+  function loadFont(family, url, descriptors){
+    return fetch(url)
+      .then(function(r){ if (!r.ok) throw new Error("font fetch failed"); return r.arrayBuffer(); })
+      .then(function(buf){
+        var face = new FontFace(family, buf, descriptors);
+        return face.load();
+      })
+      .then(function(loaded){ document.fonts.add(loaded); })
+      .catch(function(){ /* @font-face rule remains as the fallback */ });
+  }
+  loadFont("Libre Caslon Display", "assets/libre-caslon-display-400.woff2", {weight:"400", style:"normal", display:"swap"});
+  loadFont("Inter", "assets/inter.woff2", {weight:"100 900", style:"normal", display:"swap"});
+})();
+</script>
+</body>
+</html>
