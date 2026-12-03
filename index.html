@@ -707,6 +707,30 @@ function startFilm(wrap, veil, idx){
   }
   setFilmPlaying(wrap, veil, f, true);
 }
+/* Leaving the Motion view must stop the films: the views are only
+   hidden with CSS, so a playing Bunny iframe would otherwise keep
+   playing (sound and all) behind the other pages. Pause each started
+   film through its player.js bridge; if the bridge never connected,
+   tear the iframe out entirely so playback cannot continue. */
+function pauseAllFilms(){
+  filmState.forEach(function(st, idx){
+    if (!st || !st.started) return;
+    var wrap = document.querySelector('.film[data-film="'+idx+'"]');
+    if (!wrap) return;
+    var veil = wrap.querySelector(".veil");
+    if (st.player){
+      try { st.player.pause(); } catch (err) {}
+      if (veil) setFilmPlaying(wrap, veil, BUNNY[idx], false);
+    } else {
+      var slot = wrap.querySelector(".slot");
+      if (slot) slot.innerHTML = "";
+      var poster = wrap.querySelector(".poster");
+      if (poster) poster.style.display = "";
+      if (veil) setFilmPlaying(wrap, veil, BUNNY[idx], false);
+      filmState[idx] = null;
+    }
+  });
+}
 document.getElementById("films").addEventListener("click", function(e){
   var veil = e.target.closest(".veil");
   if (!veil) return;
@@ -734,6 +758,7 @@ function closeMenu(){
 }
 function show(name){
   if (VIEWS.indexOf(name) === -1) name = "home";
+  if (name !== "motion") pauseAllFilms();
   VIEWS.forEach(function(v){ document.getElementById("view-"+v).classList.toggle("on", v===name); });
   closeMenu();
   window.scrollTo({top:0});
