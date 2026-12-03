@@ -157,18 +157,25 @@
      16/9) no matter how wide the window gets; max-width only steps in
      on screens narrower than the film itself, so it always fits. */
   .film{flex:0 0 auto;width:1067px;max-width:88vw}
-  .film .frame{position:relative;aspect-ratio:16/9;background:#000}
-  .film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  /* The old site's player behavior, mocked over each film: the film's
-     poster frame with one centered play button on top. Clicking loads
-     the film and plays it; the button then hides, and hovering the
-     playing film brings the same button back as a pause button.
-     Clicking it pauses and the play button returns. Instant show/hide,
-     no fade — same as the rest of the site. */
+  .film .frame{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+  .film video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000;pointer-events:none}
+  /* The only control on the Motion page is one clear play / pause
+     button over each film — no player chrome at all. The films play
+     in a plain <video> element with no controls of its own, straight
+     from Bunny's CDN, so the Bunny player's own UI (its orange
+     #ff7755 progress bar, volume, fullscreen and settings buttons)
+     never renders. The button itself is clear too: no background,
+     no box — just the white play / pause glyph, kept readable on
+     bright frames by a soft shadow.
+     Visibility: the play button shows while a film is paused or
+     hasn't started. While a film is playing the button is hidden;
+     hovering the film brings the same button back as a pause button,
+     and only then. Clicking pauses and the play button returns.
+     Instant show/hide, no fade — same as the rest of the site. */
   .film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .film .veil{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:none;border:0;padding:0;cursor:pointer}
-  .film .pbtn{display:flex;align-items:center;justify-content:center;width:86px;height:54px;background:rgba(0,0,0,.72);border-radius:8px;pointer-events:none}
-  .film .pbtn svg{display:block;fill:#ffffff}
+  .film .pbtn{display:flex;align-items:center;justify-content:center;width:86px;height:54px;background:transparent;pointer-events:none}
+  .film .pbtn svg{display:block;fill:#ffffff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.5))}
   .film .pbtn .ic-pause{display:none}
   .film.playing .pbtn .ic-play{display:none}
   .film.playing .pbtn .ic-pause{display:block}
@@ -296,24 +303,24 @@
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menuOverlay">
       <span></span><span></span><span></span>
     </button>
-    <h1 class="logo"><a href="#home" data-go="home">Jimmy Pham</a></h1>
+    <h1 class="logo"><a href="./" data-go="home">Jimmy Pham</a></h1>
   </div>
 </header>
 
 <nav class="menu-overlay" id="menuOverlay" aria-label="Main">
   <ul>
-    <li><a href="#home" data-go="home">Home</a></li>
+    <li><a href="./" data-go="home">Home</a></li>
     <li>
       <button class="cat-btn" id="stillsCat" aria-expanded="false" aria-controls="stillsSub">Stills</button>
       <div class="sub-list" id="stillsSub">
-        <a href="#life-style" data-go="life-style">Life &amp; Style</a>
-        <a href="#portraiture" data-go="portraiture">Portraiture</a>
-        <a href="#elements" data-go="elements">Elements</a>
-        <a href="#still-life" data-go="still-life">Still Life</a>
+        <a href="life-style" data-go="life-style">Life &amp; Style</a>
+        <a href="portraiture" data-go="portraiture">Portraiture</a>
+        <a href="elements" data-go="elements">Elements</a>
+        <a href="still-life" data-go="still-life">Still Life</a>
       </div>
     </li>
-    <li><a href="#motion" data-go="motion">Motion</a></li>
-    <li><a href="#contact" data-go="contact">Contact</a></li>
+    <li><a href="motion" data-go="motion">Motion</a></li>
+    <li><a href="contact" data-go="contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -339,22 +346,22 @@
       <p>Notes and frames from trips, festivals and the water.</p>
     </div>
     <div class="posts">
-      <a class="post" href="#journal" data-go="journal">
+      <a class="post" href="journal" data-go="journal">
         <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-lunar.webp" alt="Red lanterns glowing at a Lunar New Year celebration" /><span class="ph">Placeholder cover</span></span>
         <time datetime="2025-02-10">February 10, 2025</time>
         <h2>Lunar New Year &amp; Art Tings</h2>
       </a>
-      <a class="post" href="#journal" data-go="journal">
+      <a class="post" href="journal" data-go="journal">
         <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-japan.jpg" alt="A neon-lit Tokyo street at night with a lone pedestrian" /><span class="ph">Placeholder cover</span></span>
         <time datetime="2025-01-22">January 22, 2025</time>
         <h2>Japan 2025</h2>
       </a>
-      <a class="post" href="#journal" data-go="journal">
+      <a class="post" href="journal" data-go="journal">
         <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-phil.jpg" alt="Turquoise water and an outrigger boat on a Philippine beach" /><span class="ph">Placeholder cover</span></span>
         <time datetime="2025-01-09">January 9, 2025</time>
         <h2>Philippino Sojourn</h2>
       </a>
-      <a class="post" href="#journal" data-go="journal">
+      <a class="post" href="journal" data-go="journal">
         <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-surf.jpg" alt="A surfer inside the barrel of a turquoise wave" /><span class="ph">Placeholder cover</span></span>
         <time datetime="2024-12-28">December 28, 2024</time>
         <h2>Surfing Boards</h2>
@@ -520,10 +527,13 @@
   <button class="next" id="lbNext" aria-label="Next photo">›</button>
 </div>
 
-<!-- player.js, hosted by Bunny: the standard bridge for talking to the
-     Bunny Stream iframe player (play / pause commands, play / pause /
-     ended events). Used by the Motion page's play/pause overlay. -->
-<script src="https://assets.mediadelivery.net/playerjs/player-0.1.0.min.js"></script>
+<!-- hls.js: plays the Motion films' HLS streams in a plain <video>
+     element on browsers without native HLS (Safari plays them
+     natively). Playing the streams directly — instead of Bunny's
+     iframe player — is what keeps the page free of the player's
+     orange chrome: there is no progress bar, volume, fullscreen or
+     settings UI at all, only the clear play / pause button. -->
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <script>
 var GALLERIES = {
   "home": {
@@ -651,14 +661,18 @@ Object.keys(GALLERIES).forEach(function(key){
    the four originals with no Bunny version (MRE, Yvette Tokyo, Henry
    Hargreaves, Teaser I) are simply absent, and Fabi0 Bernardini —
    which does not appear on the archived page — runs last. Each film
-   is mocked the way the old site's player behaved: its poster frame
-   (the still Bunny holds for that video, saved into assets/) with one
-   centered play button. The Bunny iframe itself is only loaded on the
-   first click, with autoplay on; from then on the button hides while
-   the film plays, reappears as a pause button when the film is
-   hovered, and pauses on click — driven through Bunny's player.js
-   bridge, with the button state also flipped directly so the mock
-   stays responsive even if an event is missed. */
+   shows its poster frame (the still Bunny holds for that video,
+   saved into assets/) with one clear centered play button. On the
+   first click the film itself loads — the HLS stream served from
+   Bunny's CDN (vz-fb24c74b-5e4.b-cdn.net) in a plain <video> element
+   with no controls, via hls.js where the browser has no native HLS —
+   and plays. Bunny's iframe player is never used, so its orange
+   player chrome (the #ff7755 progress bar and the volume, fullscreen
+   and settings buttons) never appears: the clear play / pause button
+   is the only control. It shows while a film is paused or hasn't
+   started; while a film plays it hides, and hovering the film brings
+   it back as a pause button — clicking pauses, and the play button
+   returns. */
 var BUNNY = [
   {id:"14eb648f-f06a-4d6e-b1dd-081f0aef2624", title:"Ioan Proyecto Alpaca", poster:"assets/film-1.jpg"},
   {id:"5b06e70c-fb37-431b-8f24-f48df0aec303", title:"Velvet Spring", poster:"assets/film-2.jpg"},
@@ -667,7 +681,7 @@ var BUNNY = [
   {id:"ea2dd99f-a5fa-443e-ae70-e9f60e5e74c2", title:"Sean Lotman", poster:"assets/film-5.jpg"},
   {id:"d068812f-3abf-4495-86e9-84f0f198f909", title:"Fabi0 Bernardini", poster:"assets/film-6.jpg"}
 ];
-var BUNNY_PARAMS = "?autoplay=true&muted=false&loop=false&preload=true&responsive=true&compactControls=true&showSpeed=false&showHeatmap=false&chromecast=false&disableAirPlay=true";
+var BUNNY_CDN = "https://vz-fb24c74b-5e4.b-cdn.net/";
 document.getElementById("films").innerHTML = BUNNY.map(function(f,i){
   return '<div class="film" data-film="'+i+'"><div class="frame">'
     + '<img class="poster" src="'+f.poster+'" alt="Poster frame for the film '+f.title+'" />'
@@ -687,48 +701,43 @@ function setFilmPlaying(wrap, veil, f, playing){
 }
 function startFilm(wrap, veil, idx){
   var f = BUNNY[idx];
-  var iframe = document.createElement("iframe");
-  iframe.src = "https://player.mediadelivery.net/embed/805310/" + f.id + BUNNY_PARAMS;
-  iframe.setAttribute("allow", "autoplay; fullscreen; picture-in-picture; encrypted-media");
-  iframe.setAttribute("allowfullscreen", "");
-  iframe.title = f.title + " — film by Jimmy Pham";
-  wrap.querySelector(".slot").appendChild(iframe);
+  var video = document.createElement("video");
+  video.className = "vid";
+  video.setAttribute("playsinline", "");
+  video.setAttribute("disablepictureinpicture", "");
+  video.preload = "auto";
+  video.title = f.title + " — film by Jimmy Pham";
+  var st = {video:video, hls:null, started:true};
+  filmState[idx] = st;
+  video.addEventListener("play", function(){ setFilmPlaying(wrap, veil, f, true); });
+  video.addEventListener("pause", function(){ setFilmPlaying(wrap, veil, f, false); });
+  video.addEventListener("ended", function(){ setFilmPlaying(wrap, veil, f, false); });
+  wrap.querySelector(".slot").appendChild(video);
   var poster = wrap.querySelector(".poster");
   if (poster) poster.style.display = "none";
-  var st = {player:null, started:true};
-  filmState[idx] = st;
-  if (window.playerjs && playerjs.Player){
-    try {
-      st.player = new playerjs.Player(iframe);
-      st.player.on("play", function(){ setFilmPlaying(wrap, veil, f, true); });
-      st.player.on("pause", function(){ setFilmPlaying(wrap, veil, f, false); });
-      st.player.on("ended", function(){ setFilmPlaying(wrap, veil, f, false); });
-    } catch (err) { st.player = null; }
+  var src = BUNNY_CDN + f.id + "/playlist.m3u8";
+  if (video.canPlayType("application/vnd.apple.mpegurl")){
+    video.src = src;
+  } else if (window.Hls && Hls.isSupported()){
+    var hls = new Hls({capLevelToPlayerSize:true});
+    st.hls = hls;
+    hls.loadSource(src);
+    hls.attachMedia(video);
+  } else {
+    video.src = src;
   }
+  var p = video.play();
+  if (p && p.catch) p.catch(function(){ setFilmPlaying(wrap, veil, f, false); });
   setFilmPlaying(wrap, veil, f, true);
 }
 /* Leaving the Motion view must stop the films: the views are only
-   hidden with CSS, so a playing Bunny iframe would otherwise keep
-   playing (sound and all) behind the other pages. Pause each started
-   film through its player.js bridge; if the bridge never connected,
-   tear the iframe out entirely so playback cannot continue. */
+   hidden with CSS, so a playing film would otherwise keep playing
+   (sound and all) behind the other pages. Pause every started film;
+   each film's own pause event flips its button back to play. */
 function pauseAllFilms(){
-  filmState.forEach(function(st, idx){
-    if (!st || !st.started) return;
-    var wrap = document.querySelector('.film[data-film="'+idx+'"]');
-    if (!wrap) return;
-    var veil = wrap.querySelector(".veil");
-    if (st.player){
-      try { st.player.pause(); } catch (err) {}
-      if (veil) setFilmPlaying(wrap, veil, BUNNY[idx], false);
-    } else {
-      var slot = wrap.querySelector(".slot");
-      if (slot) slot.innerHTML = "";
-      var poster = wrap.querySelector(".poster");
-      if (poster) poster.style.display = "";
-      if (veil) setFilmPlaying(wrap, veil, BUNNY[idx], false);
-      filmState[idx] = null;
-    }
+  filmState.forEach(function(st){
+    if (!st || !st.started || !st.video) return;
+    try { st.video.pause(); } catch (err) {}
   });
 }
 document.getElementById("films").addEventListener("click", function(e){
@@ -738,17 +747,39 @@ document.getElementById("films").addEventListener("click", function(e){
   var idx = parseInt(wrap.getAttribute("data-film"), 10);
   var st = filmState[idx];
   if (!st || !st.started){ startFilm(wrap, veil, idx); return; }
-  if (wrap.classList.contains("playing")){
-    if (st.player) st.player.pause();
-    setFilmPlaying(wrap, veil, BUNNY[idx], false);
-  } else {
-    if (st.player) st.player.play();
-    setFilmPlaying(wrap, veil, BUNNY[idx], true);
-  }
+  if (st.video.paused || st.video.ended){ st.video.play(); }
+  else { st.video.pause(); }
 });
 
-/* Routing */
+/* Routing — clean URLs, no hashes. Every page is a path under the
+   site root (jimmypham.net/motion, jimmypham.net/life-style, …) and
+   Home is the root itself. Clicking a link swaps the view in place
+   and records the path with the History API, so the address bar,
+   Back / Forward and copied links all carry the clean URL, and
+   landing on a path directly opens that page. Old hash links
+   (#motion and friends) still land on the right page and are
+   rewritten to the clean URL on arrival. */
 var VIEWS = ["home","life-style","portraiture","elements","still-life","motion","contact","admin"];
+var ROOT_PATH = location.pathname.replace(/[^\/]*$/, "");
+var currentView = "home";
+function viewFromUrl(){
+  var seg = location.pathname.slice(ROOT_PATH.length).replace(/\/+$/, "");
+  if (seg && VIEWS.indexOf(seg) !== -1) return seg;
+  var h = location.hash.replace("#", "");
+  if (h && VIEWS.indexOf(h) !== -1) return h;
+  return "home";
+}
+function urlForView(name){
+  return ROOT_PATH + (name === "home" ? "" : name);
+}
+function pushUrl(name, replace){
+  var url = urlForView(name);
+  if (location.pathname === url && !location.hash) return;
+  try {
+    if (replace) history.replaceState({view:name}, "", url);
+    else history.pushState({view:name}, "", url);
+  } catch (err) { /* the view swap already happened; the URL update is best-effort */ }
+}
 function closeMenu(){
   document.getElementById("menuOverlay").classList.remove("open");
   var b = document.getElementById("burger");
@@ -758,16 +789,27 @@ function closeMenu(){
 }
 function show(name){
   if (VIEWS.indexOf(name) === -1) name = "home";
+  currentView = name;
   if (name !== "motion") pauseAllFilms();
   VIEWS.forEach(function(v){ document.getElementById("view-"+v).classList.toggle("on", v===name); });
   closeMenu();
   window.scrollTo({top:0});
 }
+function go(name){
+  if (VIEWS.indexOf(name) === -1) name = "home";
+  show(name);
+  pushUrl(name, false);
+}
 document.addEventListener("click", function(e){
   var t = e.target.closest("[data-go]");
-  if (t){ e.preventDefault(); var v=t.getAttribute("data-go"); if (location.hash !== "#"+v) location.hash = v; show(v); }
+  if (t){ e.preventDefault(); go(t.getAttribute("data-go")); }
 });
-window.addEventListener("hashchange", function(){ show(location.hash.replace("#","")); });
+window.addEventListener("popstate", function(){ show(viewFromUrl()); });
+window.addEventListener("hashchange", function(){
+  var v = viewFromUrl();
+  if (v !== currentView) show(v);
+  if (location.hash) pushUrl(currentView, true);
+});
 
 /* Menu overlay — the original theme's behavior: the burger toggles the
    overlay; the Stills category expands its sub-list on click */
@@ -1036,7 +1078,7 @@ document.getElementById("jAdd").addEventListener("click", function(){
 });
 function renderJournalSite(){
   document.querySelector("#view-journal .posts").innerHTML = cms.journal.map(function(p){
-    return '<a class="post" href="#journal" data-go="journal">'
+    return '<a class="post" href="journal" data-go="journal">'
       + '<span class="imgwrap" style="position:relative;display:block"><img src="'+cmsEsc(p.preview || p.src)+'" alt="'+cmsEsc(p.alt)+'" />'
       + (p.badge ? '<span class="ph">Placeholder cover</span>' : '') + '</span>'
       + '<time datetime="'+cmsEsc(p.date)+'">'+cmsEsc(p.label)+'</time>'
@@ -1066,7 +1108,7 @@ function serializedGalleries(){
 }
 function journalPostsHtml(){
   return cms.journal.map(function(p){
-    return '      <a class="post" href="#journal" data-go="journal">\n'
+    return '      <a class="post" href="journal" data-go="journal">\n'
       + '        <span class="imgwrap" style="position:relative;display:block"><img src="'+cmsEsc(p.src)+'" alt="'+cmsEsc(p.alt)+'" />'
       + (p.badge ? '<span class="ph">Placeholder cover</span>' : '') + '</span>\n'
       + '        <time datetime="'+cmsEsc(p.date)+'">'+cmsEsc(p.label)+'</time>\n'
@@ -1176,7 +1218,9 @@ renderFilmEditor();
 renderJournalEditor();
 cmsStats();
 
-show(location.hash.replace("#","") || "home");
+var startView = viewFromUrl();
+show(startView);
+if (location.hash) pushUrl(startView, true);
 </script>
 <script>
 /* Font loader. The @font-face rules above are not enough on their own:
