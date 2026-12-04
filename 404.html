@@ -152,11 +152,22 @@
 
   /* ---------- motion ---------- */
   /* Films in one horizontal row, left to right, scrolling sideways */
-  .films{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:28px;overflow-x:auto;overflow-y:hidden;flex:1 1 auto;min-height:0;padding-bottom:10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  /* container-type:size makes the row a query container so the films
+     can be sized against the row's own height (cqh units below) —
+     the row's height comes from the flex shell, never its content. */
+  .films{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:28px;overflow-x:auto;overflow-y:hidden;flex:1 1 auto;min-height:0;padding-bottom:10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch;container-type:size}
   /* Locked size: films display at a fixed 600px tall (1067px wide at
-     16/9) no matter how wide the window gets; max-width only steps in
-     on screens narrower than the film itself, so it always fits. */
-  .film{flex:0 0 auto;width:1067px;max-width:88vw}
+     16/9) no matter how wide the window gets. The width is capped
+     three ways, whichever is tightest: the 1067px lock, 88vw on
+     screens narrower than the film itself, and the height of the
+     space the film has to fit in (row height × 16/9). That third cap
+     is what makes a landscape phone work: held sideways the screen
+     is wide but short, so a width-only film came out taller than
+     the screen and was clipped top and bottom; now it scales down
+     until its full height fits. The dvh line is the fallback
+     (viewport height minus the header and page padding); the cqh
+     line measures the films row itself and wins where supported. */
+  .film{flex:0 0 auto;width:min(1067px,88vw,calc((100dvh - 112px) * 1.7778));width:min(1067px,88vw,175cqh);max-width:88vw}
   .film .frame{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
   .film video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000;pointer-events:none}
   /* The only control on the Motion page is one clear play / pause
