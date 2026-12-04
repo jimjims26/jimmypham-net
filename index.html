@@ -85,7 +85,7 @@
      headings, body copy, form labels, buttons and the text visitors
      type into the form fields. */
   body, input, textarea, button, select, summary{text-transform:uppercase}
-  img{display:block;max-width:100%}
+  img{display:block;max-width:100%;pointer-events:none;-webkit-user-drag:none;user-select:none}
   a{color:var(--muted);text-decoration:underline}
   a:hover{color:var(--faint);text-decoration:none}
   button,[role="button"],select,summary,input,textarea{font:inherit}
@@ -132,7 +132,7 @@
   .gallery-grid.natural .tile img{width:auto;max-width:none;height:100%;object-fit:contain}
 
   /* ---------- galleries ---------- */
-  .tile{position:relative;overflow:hidden;background:var(--panel);cursor:pointer;border:0;padding:0;text-align:left}
+  .tile{position:relative;overflow:hidden;background:var(--panel);cursor:default;border:0;padding:0;text-align:left}
   .tile img{width:100%;height:100%;object-fit:cover}
   /* Gallery pages: one single horizontal row, left to right from the left
      edge, at a fixed image height (see .gallery-grid .tile), scrolling
@@ -238,17 +238,6 @@
     form.contact input{padding-top:9px;padding-bottom:9px}
     form.contact textarea{min-height:72px}
   }
-
-  /* ---------- lightbox (original zoom view: white ground, black controls,
-     no fade) ---------- */
-  .lb{position:fixed;inset:0;background:#ffffff;z-index:120;display:none;align-items:center;justify-content:center}
-  .lb.open{display:flex}
-  .lb img{max-width:92vw;max-height:86vh;object-fit:contain}
-  .lb button{position:absolute;background:none;border:0;color:var(--ink);cursor:pointer;min-width:48px;min-height:48px;font-size:30px;font-family:var(--font-body);line-height:1}
-  .lb button:hover{color:var(--faint)}
-  .lb .close{top:14px;right:14px}
-  .lb .prev{left:8px;top:50%;transform:translateY(-50%)}
-  .lb .next{right:8px;top:50%;transform:translateY(-50%)}
 
   /* ---------- admin / CMS (Format-style dashboard) ----------
      The admin is a working tool, not part of the public site's look:
@@ -358,26 +347,26 @@
       <p>Notes and frames from trips, festivals and the water.</p>
     </div>
     <div class="posts">
-      <a class="post" href="journal" data-go="journal">
+      <div class="post">
         <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-lunar.webp" alt="Red lanterns glowing at a Lunar New Year celebration" /><span class="ph">Placeholder cover</span></span>
         <time datetime="2025-02-10">February 10, 2025</time>
         <h2>Lunar New Year &amp; Art Tings</h2>
-      </a>
-      <a class="post" href="journal" data-go="journal">
+      </div>
+      <div class="post">
         <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-japan.jpg" alt="A neon-lit Tokyo street at night with a lone pedestrian" /><span class="ph">Placeholder cover</span></span>
         <time datetime="2025-01-22">January 22, 2025</time>
         <h2>Japan 2025</h2>
-      </a>
-      <a class="post" href="journal" data-go="journal">
+      </div>
+      <div class="post">
         <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-phil.jpg" alt="Turquoise water and an outrigger boat on a Philippine beach" /><span class="ph">Placeholder cover</span></span>
         <time datetime="2025-01-09">January 9, 2025</time>
         <h2>Philippino Sojourn</h2>
-      </a>
-      <a class="post" href="journal" data-go="journal">
+      </div>
+      <div class="post">
         <span class="imgwrap" style="position:relative;display:block"><img src="assets/journal-surf.jpg" alt="A surfer inside the barrel of a turquoise wave" /><span class="ph">Placeholder cover</span></span>
         <time datetime="2024-12-28">December 28, 2024</time>
         <h2>Surfing Boards</h2>
-      </a>
+      </div>
     </div>
   </section>
 
@@ -532,13 +521,6 @@
   </section>
 </main>
 
-<div class="lb" id="lightbox" role="dialog" aria-label="Photo viewer">
-  <button class="close" id="lbClose" aria-label="Close">×</button>
-  <button class="prev" id="lbPrev" aria-label="Previous photo">‹</button>
-  <img id="lbImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" />
-  <button class="next" id="lbNext" aria-label="Next photo">›</button>
-</div>
-
 <!-- hls.js: plays the Motion films' HLS streams in a plain <video>
      element on browsers without native HLS (Safari plays them
      natively). Playing the streams directly — instead of Bunny's
@@ -656,8 +638,8 @@ var GALLERIES = {
 /* Build gallery views — images only, one horizontal row, no text */
 Object.keys(GALLERIES).forEach(function(key){
   var g = GALLERIES[key];
-  var tiles = g.photos.map(function(p,i){
-    return '<button class="tile '+p.cls+'" data-lb="'+key+':'+i+'" aria-label="Enlarge photo"><img src="'+p.src+'" alt="'+p.alt+'" loading="lazy" /></button>';
+  var tiles = g.photos.map(function(p){
+    return '<div class="tile '+p.cls+'"><img src="'+p.src+'" alt="'+p.alt+'" loading="lazy" /></div>';
   }).join("");
   document.getElementById("view-"+key).innerHTML =
     '<div class="gallery-grid'+(g.natural ? ' natural' : '')+'">'+tiles+'</div>';
@@ -841,34 +823,6 @@ document.addEventListener("keydown", function(e){
   if (e.key === "Escape") closeMenu();
 });
 
-/* Lightbox */
-var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg");
-var lbList = [], lbIdx = 0;
-function openLb(list, idx){
-  lbList = list; lbIdx = idx; renderLb(); lb.classList.add("open");
-}
-function renderLb(){
-  var p = lbList[lbIdx];
-  lbImg.src = p.src; lbImg.alt = p.alt;
-}
-function stepLb(d){ lbIdx = (lbIdx + d + lbList.length) % lbList.length; renderLb(); }
-document.addEventListener("click", function(e){
-  var t = e.target.closest("[data-lb]");
-  if (!t) return;
-  var parts = t.getAttribute("data-lb").split(":");
-  openLb(GALLERIES[parts[0]].photos, parseInt(parts[1],10));
-});
-document.getElementById("lbClose").addEventListener("click", function(){ lb.classList.remove("open"); });
-document.getElementById("lbPrev").addEventListener("click", function(){ stepLb(-1); });
-document.getElementById("lbNext").addEventListener("click", function(){ stepLb(1); });
-lb.addEventListener("click", function(e){ if (e.target === lb) lb.classList.remove("open"); });
-document.addEventListener("keydown", function(e){
-  if (!lb.classList.contains("open")) return;
-  if (e.key === "Escape") lb.classList.remove("open");
-  if (e.key === "ArrowLeft") stepLb(-1);
-  if (e.key === "ArrowRight") stepLb(1);
-});
-
 /* Contact form -> opens the visitor's mail app addressed to
    info@jimmypham.net (the site's Google Workspace inbox) */
 document.getElementById("contactForm").addEventListener("submit", function(e){
@@ -1009,13 +963,12 @@ document.getElementById("galAddFile").addEventListener("change", function(){
 function renderGalleriesFrom(state){
   Object.keys(state).forEach(function(key){
     var g = state[key];
-    var tiles = g.photos.map(function(p,i){
-      return '<button class="tile '+p.cls+'" data-lb="'+key+':'+i+'" aria-label="Enlarge photo"><img src="'+cmsEsc(p.preview || p.src)+'" alt="'+cmsEsc(p.alt)+'" loading="lazy" /></button>';
+    var tiles = g.photos.map(function(p){
+      return '<div class="tile '+p.cls+'"><img src="'+cmsEsc(p.preview || p.src)+'" alt="'+cmsEsc(p.alt)+'" loading="lazy" /></div>';
     }).join("");
     document.getElementById("view-"+key).innerHTML =
       '<div class="gallery-grid'+(g.natural ? ' natural' : '')+'">'+tiles+'</div>';
   });
-  /* Keep the lightbox reading the same photos the visitor sees */
   Object.keys(state).forEach(function(key){
     GALLERIES[key].photos = state[key].photos.map(function(p){
       return {src:p.preview || p.src, alt:p.alt, cls:p.cls};
@@ -1090,11 +1043,11 @@ document.getElementById("jAdd").addEventListener("click", function(){
 });
 function renderJournalSite(){
   document.querySelector("#view-journal .posts").innerHTML = cms.journal.map(function(p){
-    return '<a class="post" href="journal" data-go="journal">'
+    return '<div class="post">'
       + '<span class="imgwrap" style="position:relative;display:block"><img src="'+cmsEsc(p.preview || p.src)+'" alt="'+cmsEsc(p.alt)+'" />'
       + (p.badge ? '<span class="ph">Placeholder cover</span>' : '') + '</span>'
       + '<time datetime="'+cmsEsc(p.date)+'">'+cmsEsc(p.label)+'</time>'
-      + '<h2>'+cmsEsc(p.title)+'</h2></a>';
+      + '<h2>'+cmsEsc(p.title)+'</h2></div>';
   }).join("");
 }
 
@@ -1120,12 +1073,12 @@ function serializedGalleries(){
 }
 function journalPostsHtml(){
   return cms.journal.map(function(p){
-    return '      <a class="post" href="journal" data-go="journal">\n'
+    return '      <div class="post">\n'
       + '        <span class="imgwrap" style="position:relative;display:block"><img src="'+cmsEsc(p.src)+'" alt="'+cmsEsc(p.alt)+'" />'
       + (p.badge ? '<span class="ph">Placeholder cover</span>' : '') + '</span>\n'
       + '        <time datetime="'+cmsEsc(p.date)+'">'+cmsEsc(p.label)+'</time>\n'
       + '        <h2>'+cmsEsc(p.title)+'</h2>\n'
-      + '      </a>';
+      + '      </div>';
   }).join("\n");
 }
 function spliceBlock(html, startMarker, endMarker, replacement){
